@@ -35,6 +35,7 @@
   "layouts": {
     "footer": {
       "copyright": "Products of HTML.ZONE",
+      "dashboard": "Dashboard",
       "social": {
         "email": "Email",
         "telegram": "Telegram",

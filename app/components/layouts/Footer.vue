@@ -20,6 +20,13 @@ const { title, email, telegram, blog, twitter, mastodon, github } = useAppConfig
       >
         &copy; {{ new Date().getFullYear() }} Products of HTML.ZONE
       </a>
+      <a
+        class="mt-2 text-sm text-gray-500 sm:mt-0 sm:ml-4 sm:pl-4 sm:border-l sm:border-gray-200 hover:text-gray-700 dark:hover:text-gray-300"
+        href="https://dashboard.hiyori.xx.kg/"
+        target="_blank"
+        rel="noopener"
+        title="Dashboard"
+      >{{ $t('layouts.footer.dashboard') }}</a>
       <span
         class="inline-flex justify-center mt-4 space-x-5 sm:ml-auto sm:mt-0 sm:justify-start"
       >

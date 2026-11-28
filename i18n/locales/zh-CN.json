@@ -35,6 +35,7 @@
   "layouts": {
     "footer": {
       "copyright": "产品来自 HTML.ZONE",
+      "dashboard": "仪表盘",
       "social": {
         "email": "邮箱",
         "telegram": "Telegram",

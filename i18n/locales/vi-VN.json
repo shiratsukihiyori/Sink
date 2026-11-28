@@ -35,6 +35,7 @@
   "layouts": {
     "footer": {
       "copyright": "Sản phẩm của HTML.ZONE",
+      "dashboard": "Bảng điều khiển",
       "social": {
         "email": "Email",
         "telegram": "Telegram",
