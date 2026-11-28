@@ -36,6 +36,13 @@ export default defineEventHandler(async (event) => {
     return;
   }
 
+  // Nitro 出错时会再向自己发一次内部请求渲染 /__nuxt_error 页面，
+  // 那次请求带的是原始签名，路径却变成 /__nuxt_error?... —— 必然 bad-sig。
+  // 它只负责渲染错误页，不含业务数据，直接放行。
+  if (getRequestURL(event).pathname.startsWith("/__nuxt_error")) {
+    return;
+  }
+
   const headers = getRequestHeaders(event);
   const host = (headers.host || "").toLowerCase();
   if (!SOURCE_HOST.test(host)) {
