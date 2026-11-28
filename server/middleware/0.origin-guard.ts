@@ -68,11 +68,6 @@ export default defineEventHandler(async (event) => {
     failure = "bad-sig";
   }
 
-  if (getRequestHeaders(event)["x-nubia-debug"]) {
-    const u = getRequestURL(event);
-    setResponseHeader(event, "x-origin-seen-path", `${event.method} ${u.pathname}${u.search}`);
-  }
-
   if (failure) {
     setResponseHeader(event, "x-origin-guard", failure);
     setResponseHeader(event, "cache-control", "no-store");
