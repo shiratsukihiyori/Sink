@@ -76,8 +76,6 @@ const { title, github } = useAppConfig()
                 GitHub</a>
 
               <SwitchLanguage />
-
-              <SwitchTheme />
             </div>
           </div>
         </div>

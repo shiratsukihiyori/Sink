@@ -44,6 +44,7 @@ useHead({
   <NuxtLayout>
     <NuxtLoadingIndicator color="#000" />
     <NuxtPage />
+    <CordTheme />
     <Toaster />
   </NuxtLayout>
 </template>
