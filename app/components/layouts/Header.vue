@@ -68,7 +68,9 @@ function toggleMode() {
 
 
         <ClientOnly>
-          <SwitchLanguage />
+          <div class="hidden sm:block">
+            <SwitchLanguage />
+          </div>
         </ClientOnly>
 
         <a
@@ -142,6 +144,14 @@ function toggleMode() {
         >
           GitHub
         </a>
+        <div class="flex items-center gap-2 px-3 py-2 sm:hidden">
+          <span class="text-sm font-medium text-[hsl(var(--muted-foreground))]">{{ $t('common.i18n') }}</span>
+          <div class="ml-auto">
+            <ClientOnly>
+              <SwitchLanguage />
+            </ClientOnly>
+          </div>
+        </div>
       </nav>
     </div>
   </header>

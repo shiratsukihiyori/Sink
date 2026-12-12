@@ -98,6 +98,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* 装饰性光晕允许溢出到视口外，但不产生横向滚动 */
+    overflow-x: clip;
   }
 }
 
@@ -151,7 +153,8 @@
   .sink-aurora::before {
     content: "";
     position: absolute;
-    inset: -280px -40% auto -40%;
+    /* 只在左右两侧留出少量柔光，不做负 inset 横向溢出（否则移动端会横向滚动） */
+    inset: -280px 0 auto 0;
     height: 780px;
     z-index: -1;
     pointer-events: none;
@@ -270,6 +273,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
     padding: 12px 14px;
     border: 1px solid hsl(var(--border));
     border-radius: calc(var(--radius) + 2px);

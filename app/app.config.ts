@@ -6,7 +6,7 @@ export default defineAppConfig({
   telegram: '',
   mastodon: '',
   blog: '',
-  description: 'A Simple / Speedy / Secure Link Shortener with Analytics, 100% run on Cloudflare.',
+  description: 'A quiet link studio on Cloudflare — short links with edge analytics, AI slugs, expiry and QR codes.',
   image: '/banner.png',
   previewTTL: 300, // 5 minutes
   slugRegex: /^[a-z0-9]+(?:-[a-z0-9]+)*$/i,

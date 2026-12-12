@@ -12,7 +12,7 @@ const highlights = ['301 / 302', 'Edge analytics', 'AI slug', 'Link expiry', 'QR
     <div
       class="grid items-center gap-12 pb-4 pt-6 lg:grid-cols-[1.04fr_0.96fr] lg:gap-16 lg:pb-10 lg:pt-12"
     >
-      <div class="max-w-xl">
+      <div class="min-w-0 max-w-xl">
         <span class="sink-eyebrow">
           <span class="sink-eyebrow__dot" />
           Serverless · Runs on Cloudflare
@@ -66,7 +66,7 @@ const highlights = ['301 / 302', 'Edge analytics', 'AI slug', 'Link expiry', 'QR
         </ul>
       </div>
 
-      <div class="sink-demo">
+      <div class="sink-demo min-w-0">
         <div class="flex items-center justify-between gap-3 pb-4">
           <span class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-[hsl(var(--muted-foreground))]">
             Shorten
@@ -78,7 +78,7 @@ const highlights = ['301 / 302', 'Edge analytics', 'AI slug', 'Link expiry', 'QR
         </div>
 
         <div class="sink-demo__line">
-          https://example.com/2026/12/notes/very-long-article-headline
+          <span class="truncate">https://example.com/2026/12/notes/very-long-article-headline</span>
         </div>
 
         <div class="flex justify-center py-3 text-[hsl(var(--muted-foreground))]">
