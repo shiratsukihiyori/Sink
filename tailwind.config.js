@@ -11,7 +11,8 @@ module.exports = {
       center: true,
       padding: '1rem',
       screens: {
-        '2xl': '1400px',
+        xl: '1120px',
+        '2xl': '1120px',
       },
     },
     extend: {

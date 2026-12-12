@@ -1,39 +1,49 @@
+@font-face {
+  font-family: "Inter HY";
+  src: url("/hyui/fonts/inter-latin-var.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F,
+    U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    /* 和纸（浅色） */
+    --background: 41.5 44.8% 94.3%;
+    --foreground: 224.4 31.8% 16.7%;
 
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
+    --muted: 40 39.6% 89.6%;
+    --muted-foreground: 222.9 13.2% 41.6%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
+    --popover: 42.9 100% 98.6%;
+    --popover-foreground: 224.4 31.8% 16.7%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card: 42.9 100% 98.6%;
+    --card-foreground: 224.4 31.8% 16.7%;
 
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
+    --border: 40 25.5% 81.6%;
+    --input: 40 25.5% 81.6%;
 
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 166 67.2% 26.3%;
+    --primary-foreground: 157.5 100% 98.4%;
 
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
+    --secondary: 40.9 36.7% 88.2%;
+    --secondary-foreground: 224.4 31.8% 16.7%;
 
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    --accent: 39.3 36.7% 84.5%;
+    --accent-foreground: 224.4 31.8% 16.7%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 5.6 63.4% 46.1%;
+    --destructive-foreground: 12 100% 98%;
 
-    --ring: 240 10% 3.9%;
+    --ring: 166 67.2% 26.3%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
     --vis-tooltip-background-color: none !important;
     --vis-tooltip-border-color: none !important;
@@ -50,34 +60,35 @@
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    /* 月夜（暗色） */
+    --background: 226.7 47.4% 7.5%;
+    --foreground: 223.6 47.8% 95.5%;
 
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
+    --muted: 224.4 40.3% 13.1%;
+    --muted-foreground: 221.1 16.7% 59%;
 
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 226.2 48.1% 10.6%;
+    --popover-foreground: 223.6 47.8% 95.5%;
 
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
+    --card: 226.2 48.1% 10.6%;
+    --card-foreground: 223.6 47.8% 95.5%;
 
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
+    --border: 223.1 33.3% 18.8%;
+    --input: 223.1 33.3% 18.8%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
+    --primary: 164.6 60.9% 64.9%;
+    --primary-foreground: 167.1 77.8% 7.1%;
 
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 222 38.5% 15.3%;
+    --secondary-foreground: 223.6 47.8% 95.5%;
 
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 222.6 42.2% 17.6%;
+    --accent-foreground: 223.6 47.8% 95.5%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 353.6 100% 78%;
+    --destructive-foreground: 3.5 36.2% 9.2%;
 
-    --ring: 240 4.9% 83.9%;
+    --ring: 164.6 60.9% 64.9%;
   }
 }
 
@@ -89,3 +100,209 @@
     @apply bg-background text-foreground;
   }
 }
+
+
+/* ============================================================
+   站群字体与版式基线（与 www.hiyori.xx.kg 一致的月夜/和纸气质）
+   ============================================================ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Inter HY", Inter, system-ui, -apple-system, "Segoe UI",
+      "Noto Sans SC", "Noto Sans JP", "PingFang SC", "Hiragino Sans",
+      "Microsoft YaHei UI", sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    letter-spacing: -0.004em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.022em;
+    line-height: 1.14;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.28);
+    color: hsl(var(--foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring) / 0.85);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* 页面底部的大气辉光，只在浅/深色里换色 */
+  .sink-aurora {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .sink-aurora::before {
+    content: "";
+    position: absolute;
+    inset: -280px -40% auto -40%;
+    height: 780px;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(46% 52% at 22% 18%, hsl(var(--primary) / 0.22), transparent 70%),
+      radial-gradient(38% 44% at 78% 8%, hsl(190 80% 60% / 0.16), transparent 72%),
+      radial-gradient(40% 40% at 60% 62%, hsl(var(--accent-foreground) / 0.07), transparent 70%);
+    filter: blur(6px);
+  }
+
+  .dark .sink-aurora::before {
+    background:
+      radial-gradient(46% 52% at 22% 18%, hsl(var(--primary) / 0.2), transparent 70%),
+      radial-gradient(38% 44% at 78% 8%, hsl(206 90% 62% / 0.16), transparent 72%),
+      radial-gradient(40% 40% at 60% 62%, hsl(268 80% 68% / 0.1), transparent 70%);
+  }
+
+  .sink-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 10px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 999px;
+    background: hsl(var(--card) / 0.7);
+    backdrop-filter: blur(8px);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .sink-eyebrow__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.18);
+  }
+
+  .sink-card {
+    position: relative;
+    border: 1px solid hsl(var(--border));
+    border-radius: calc(var(--radius) + 6px);
+    background: hsl(var(--card) / 0.72);
+    backdrop-filter: blur(10px);
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      border-color 220ms ease, background-color 220ms ease;
+  }
+
+  .sink-card:hover {
+    transform: translateY(-2px);
+    border-color: hsl(var(--primary) / 0.4);
+    background: hsl(var(--card) / 0.92);
+  }
+
+  .sink-icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    border: 1px solid hsl(var(--primary) / 0.24);
+    background: hsl(var(--primary) / 0.12);
+    color: hsl(var(--primary));
+  }
+
+  .sink-hairline {
+    height: 1px;
+    border: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--border)) 12%,
+      hsl(var(--border)) 88%,
+      transparent
+    );
+  }
+
+  /* Hero 右侧：长链 → 短链 的实演卡片 */
+  .sink-demo {
+    position: relative;
+    padding: 18px;
+    border: 1px solid hsl(var(--border));
+    border-radius: calc(var(--radius) + 10px);
+    background: hsl(var(--card) / 0.78);
+    backdrop-filter: blur(14px);
+    box-shadow:
+      0 1px 0 hsl(0 0% 100% / 0.05) inset,
+      0 28px 70px -30px hsl(226 60% 4% / 0.55);
+  }
+
+  .sink-demo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      150deg,
+      hsl(var(--primary) / 0.5),
+      transparent 42%,
+      transparent 62%,
+      hsl(var(--ring) / 0.24)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .sink-demo__line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid hsl(var(--border));
+    border-radius: calc(var(--radius) + 2px);
+    background: hsl(var(--background) / 0.6);
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+    font-size: 0.8125rem;
+    color: hsl(var(--muted-foreground));
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .sink-demo__line--out {
+    border-color: hsl(var(--primary) / 0.42);
+    background: hsl(var(--primary) / 0.1);
+    color: hsl(var(--foreground));
+  }
+
+  .sink-demo__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .sink-muted-rule {
+    color: hsl(var(--muted-foreground));
+  }
+}
+

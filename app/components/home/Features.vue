@@ -37,37 +37,49 @@ const features = computed(() => [
 </script>
 
 <template>
-  <main class="pt-16 md:py-12">
-    <div class="md:pb-12">
-      <h2 class="text-4xl font-bold lg:text-5xl lg:tracking-tight">
-        {{ $t('home.features.title') }}
-      </h2>
-      <p class="my-8 text-lg md:mb-0 text-slate-600">
-        {{ $t('home.features.subtitle') }}
-      </p>
+  <section class="py-14 md:py-20">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <h2 class="text-[1.85rem] sm:text-[2.15rem]">
+          {{ $t('home.features.title') }}
+        </h2>
+        <p class="mt-3 text-[0.95rem] leading-relaxed text-[hsl(var(--muted-foreground))]">
+          {{ $t('home.features.subtitle') }}
+        </p>
+      </div>
+      <span
+        class="hidden shrink-0 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-[hsl(var(--muted-foreground))] md:block"
+      >
+        {{ String(features.length).padStart(2, '0') }} modules
+      </span>
     </div>
 
-    <div class="grid gap-8 md:gap-16 sm:grid-cols-2 md:grid-cols-3">
-      <div
-        v-for="item in features"
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <article
+        v-for="(item, i) in features"
         :key="item.title"
-        class="flex items-start gap-4"
+        class="sink-card group p-6"
       >
-        <div class="w-8 h-8 p-2 mt-1 bg-black rounded-full shrink-0">
-          <component
-            :is="item.icon"
-            class="w-4 h-4 text-white"
-          />
+        <div class="flex items-start justify-between">
+          <span class="sink-icon-tile">
+            <component
+              :is="item.icon"
+              class="h-[18px] w-[18px]"
+            />
+          </span>
+          <span
+            class="font-mono text-[0.6875rem] tabular-nums text-[hsl(var(--muted-foreground)/0.7)]"
+          >
+            {{ String(i + 1).padStart(2, '0') }}
+          </span>
         </div>
-        <div>
-          <h3 class="text-lg font-semibold">
-            {{ item.title }}
-          </h3>
-          <p class="mt-2 leading-relaxed text-slate-500">
-            {{ item.description }}
-          </p>
-        </div>
-      </div>
+        <h3 class="mt-5 text-[1.0625rem] font-semibold tracking-[-0.01em]">
+          {{ item.title }}
+        </h3>
+        <p class="mt-2 text-[0.875rem] leading-[1.7] text-[hsl(var(--muted-foreground))]">
+          {{ item.description }}
+        </p>
+      </article>
     </div>
-  </main>
+  </section>
 </template>

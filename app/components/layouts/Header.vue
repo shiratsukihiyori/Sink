@@ -1,100 +1,158 @@
 <script setup>
-import { Ellipsis, X } from 'lucide-vue-next'
 import { GitHubIcon } from 'vue3-simple-icons'
+import { Moon, Sun } from 'lucide-vue-next'
 
 const showMenu = ref(false)
 const { title, github } = useAppConfig()
+const colorMode = useColorMode()
+const route = useRoute()
+const showNav = computed(() => route.path === '/')
+
+const links = [
+  { to: '/dashboard/links', label: 'nav.links' },
+  { to: '/dashboard/analysis', label: 'nav.analysis' },
+  { to: '/dashboard/realtime', label: 'nav.realtime' },
+]
+
+const isDark = computed(() => colorMode.value === 'dark')
+
+function toggleMode() {
+  colorMode.preference = isDark.value ? 'light' : 'dark'
+}
 </script>
 
 <template>
-  <section class="pb-6">
-    <nav class="container relative z-50 h-24 select-none">
-      <div
-        class="container relative flex flex-wrap items-center justify-between h-24 px-0 mx-auto overflow-hidden font-medium border-b border-gray-200 md:overflow-visible lg:justify-center"
+  <header
+    class="sticky top-0 z-40 border-b border-[hsl(var(--border)/0.75)] bg-[hsl(var(--background)/0.72)] backdrop-blur-xl"
+  >
+    <div class="container flex h-[66px] items-center gap-3">
+      <a
+        href="/"
+        :title="title"
+        class="group flex items-center gap-2.5"
       >
-        <div class="flex items-center justify-start w-1/4 h-full pr-4">
-          <a
-            href="/"
-            :title="title"
-            class="flex items-center py-4 space-x-2 text-xl font-black text-gray-900 dark:text-gray-100 md:py-0"
-          >
-            <span
-              class="flex items-center justify-center w-8 h-8 rounded-full"
-            >
-              <img
-                src="/sink.png"
-                :alt="title"
-                class="w-full h-full rounded-full"
-              >
-            </span>
-            <span class="mx-2">{{ title }}</span>
-          </a>
-        </div>
-
-        <div
-          class="top-0 left-0 items-start w-full h-full p-4 text-sm bg-gray-900 bg-opacity-50 md:items-center md:w-3/4 md:absolute lg:text-base md:bg-transparent md:p-0 md:relative md:flex"
-          :class="{ 'flex fixed': showMenu, 'hidden': !showMenu }"
-          @touchmove.prevent
+        <img
+          src="/sink.png"
+          :alt="title"
+          class="h-7 w-7 rounded-[9px] ring-1 ring-[hsl(var(--border))] transition group-hover:ring-[hsl(var(--primary)/0.5)]"
         >
-          <div
-            class="flex-col w-full h-auto overflow-hidden rounded-lg bg-background md:overflow-visible md:rounded-none md:relative md:flex md:flex-row"
-          >
-            <a
-              href="/"
-              :title="title"
-              class="inline-flex items-center w-auto h-16 px-4 text-xl font-black leading-none text-gray-900 dark:text-gray-100 md:hidden"
-            >
-              <span
-                class="flex items-center justify-center w-8 h-8 text-white bg-gray-900 rounded-full"
-              >
-                <img
-                  src="/sink.png"
-                  :alt="title"
-                  class="w-full h-full rounded-full"
-                >
-              </span>
-              <span class="mx-2">{{ title }}</span>
-            </a>
-            <div class="w-auto mx-4" />
-            <div
-              class="flex flex-col items-start justify-end w-full pt-4 md:items-center md:flex-row md:py-0"
-            >
-              <a
-                class="w-full px-6 py-2 mr-0 text-gray-700 cursor-pointer dark:text-gray-300 md:px-3 md:mr-2 lg:mr-3 md:w-auto"
-                href="/dashboard"
-                :title="`${title} Dashboard`"
-              >{{ $t('dashboard.title') }}</a>
-              <a
-                :href="github"
-                target="_blank"
-                title="Github"
-                class="inline-flex items-center w-full px-6 py-3 text-sm font-medium leading-4 text-white bg-gray-900 md:px-3 md:w-auto md:rounded-full hover:bg-gray-800 focus:outline-none md:focus:ring-2 focus:ring-0 focus:ring-offset-2 focus:ring-gray-800 mr-2"
-              >
-                <GitHubIcon
-                  class="w-5 h-5 mr-1"
-                />
-                GitHub</a>
+        <span class="flex flex-col leading-none">
+          <span class="text-[0.9375rem] font-bold tracking-[-0.02em]">{{ title }}</span>
+          <span
+            class="mt-1 hidden text-[0.5625rem] uppercase tracking-[0.22em] text-[hsl(var(--muted-foreground))] sm:block"
+          >Link Studio</span>
+        </span>
+      </a>
 
-              <SwitchLanguage />
-            </div>
-          </div>
-        </div>
+      <nav v-if="showNav" class="ml-5 hidden items-center gap-1 md:flex">
+        <a
+          v-for="link in links"
+          :key="link.to"
+          :href="link.to"
+          class="rounded-full px-3 py-1.5 text-[0.8125rem] font-medium text-[hsl(var(--muted-foreground))] transition hover:bg-[hsl(var(--accent))] hover:text-[hsl(var(--foreground))]"
+        >
+          {{ $t(link.label) }}
+        </a>
+      </nav>
 
-        <div
-          class="absolute right-0 flex flex-col items-center justify-center w-10 h-10 rounded-full cursor-pointer md:hidden hover:bg-muted"
-          :class="{ 'right-2': showMenu }"
+      <div class="ml-auto flex items-center gap-1.5">
+        <button
+          type="button"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[hsl(var(--border))] text-[hsl(var(--muted-foreground))] transition hover:text-[hsl(var(--foreground))] min-[1280px]:hidden"
+          :aria-label="$t('theme.toggle')"
+          @click="toggleMode"
+        >
+          <Moon v-if="isDark" class="h-4 w-4" />
+          <Sun v-else class="h-4 w-4" />
+        </button>
+
+
+        <ClientOnly>
+          <SwitchLanguage />
+        </ClientOnly>
+
+        <a
+          :href="github"
+          target="_blank"
+          rel="noopener"
+          title="GitHub"
+          class="hidden h-9 w-9 items-center justify-center rounded-full border border-[hsl(var(--border))] text-[hsl(var(--muted-foreground))] transition hover:border-[hsl(var(--primary)/0.4)] hover:text-[hsl(var(--foreground))] sm:inline-flex"
+        >
+          <GitHubIcon class="h-4 w-4" />
+        </a>
+
+        <a
+          href="/dashboard"
+          class="rounded-full bg-[hsl(var(--primary))] px-4 py-2 text-[0.8125rem] font-semibold text-[hsl(var(--primary-foreground))] shadow-[0_10px_26px_-14px_hsl(var(--primary)/0.9)] transition hover:brightness-[1.06]"
+        >
+          {{ $t('dashboard.title') }}
+        </a>
+
+        <button
+          type="button"
+          class="ml-0.5 inline-flex h-9 w-9 items-center justify-center rounded-full text-[hsl(var(--muted-foreground))] transition hover:bg-[hsl(var(--accent))] md:hidden"
+          aria-label="Menu"
           @click="showMenu = !showMenu"
         >
-          <Ellipsis
-            v-show="!showMenu"
-            class="w-6 h-6"
-          />
-          <X
-            v-show="showMenu"
-            class="w-6 h-6"
-          />
-        </div>
+          <svg
+            v-if="!showMenu"
+            viewBox="0 0 24 24"
+            class="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg
+            v-else
+            viewBox="0 0 24 24"
+            class="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
       </div>
-    </nav>
-  </section>
+    </div>
+
+    <div
+      v-show="showMenu"
+      class="border-t border-[hsl(var(--border))] bg-[hsl(var(--background)/0.96)] backdrop-blur-xl md:hidden"
+    >
+      <nav class="container flex flex-col py-2">
+        <a
+          v-for="link in links"
+          :key="link.to"
+          :href="link.to"
+          class="rounded-xl px-3 py-2.5 text-sm font-medium text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--accent))] hover:text-[hsl(var(--foreground))]"
+          @click="showMenu = false"
+        >
+          {{ $t(link.label) }}
+        </a>
+        <a
+          :href="github"
+          target="_blank"
+          rel="noopener"
+          class="rounded-xl px-3 py-2.5 text-sm font-medium text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--accent))] hover:text-[hsl(var(--foreground))]"
+        >
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
 </template>
+
+<style>
+/* 吊绳：宽屏时挂在正文左侧留白里，窄屏交给顶栏的深浅色按钮 */
+@media (max-width: 1279.98px) {
+  .sink-cord { display: none !important; }
+}
+@media (min-width: 1280px) {
+  .sink-cord { --hy-cord-left: 20px; --hy-cord-top: 10px; }
+}
+</style>

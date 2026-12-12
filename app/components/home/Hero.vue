@@ -1,58 +1,119 @@
 <script setup>
-import { AreaChart } from 'lucide-vue-next'
+import { AreaChart, ArrowDown, Check, Copy } from 'lucide-vue-next'
 import { GitHubIcon } from 'vue3-simple-icons'
-import heroImg from '@/assets/images/hero.svg?raw'
 
 const { title, description, github } = useAppConfig()
+
+const highlights = ['301 / 302', 'Edge analytics', 'AI slug', 'Link expiry', 'QR code']
 </script>
 
 <template>
-  <main
-    class="grid pt-8 pb-8 lg:grid-cols-2 place-items-center md:py-12"
-  >
-    <div>
-      <h1
-        class="text-5xl font-bold lg:text-6xl xl:text-7xl lg:tracking-tight xl:tracking-tighter"
-      >
-        {{ title }}
-      </h1>
-      <p class="max-w-xl mt-4 text-lg text-slate-600">
-        {{ description }}
-      </p>
-      <div class="flex flex-col gap-3 mt-6 sm:flex-row">
-        <HomeLink
-          href="/dashboard"
-          target="_blank"
-          title="Dashboard"
-          class="flex items-center justify-center gap-1"
-          rel="noopener"
+  <section class="sink-aurora">
+    <div
+      class="grid items-center gap-12 pb-4 pt-6 lg:grid-cols-[1.04fr_0.96fr] lg:gap-16 lg:pb-10 lg:pt-12"
+    >
+      <div class="max-w-xl">
+        <span class="sink-eyebrow">
+          <span class="sink-eyebrow__dot" />
+          Serverless · Runs on Cloudflare
+        </span>
+
+        <h1
+          class="mt-6 text-[2.85rem] leading-[1.04] tracking-[-0.032em] sm:text-[3.6rem] lg:text-[4.15rem]"
         >
-          <AreaChart
-            class="w-5 h-5"
-          />
-          {{ $t('dashboard.title') }}
-        </HomeLink>
-        <HomeLink
-          size="lg"
-          type="outline"
-          rel="noopener"
-          :href="github"
-          title="Github"
-          class="flex items-center justify-center gap-1"
-          target="_blank"
+          {{ title }}
+        </h1>
+
+        <p class="mt-5 max-w-lg text-[0.975rem] leading-[1.75] text-[hsl(var(--muted-foreground))] sm:text-base">
+          {{ description }}
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <HomeLink
+            href="/dashboard"
+            size="lg"
+            rel="noopener"
+            class="w-full sm:w-auto"
+          >
+            <AreaChart class="h-[18px] w-[18px]" />
+            {{ $t('dashboard.title') }}
+          </HomeLink>
+          <HomeLink
+            size="lg"
+            type="outline"
+            rel="noopener"
+            :href="github"
+            title="GitHub"
+            class="w-full sm:w-auto"
+            target="_blank"
+          >
+            <GitHubIcon class="h-[18px] w-[18px]" />
+            GitHub
+          </HomeLink>
+        </div>
+
+        <ul
+          class="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8125rem] text-[hsl(var(--muted-foreground))]"
         >
-          <GitHubIcon
-            class="w-5 h-5"
-          />
-          GitHub Repo
-        </HomeLink>
+          <li
+            v-for="item in highlights"
+            :key="item"
+            class="flex items-center gap-1.5"
+          >
+            <Check class="h-3.5 w-3.5 text-[hsl(var(--primary))]" />
+            {{ item }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="sink-demo">
+        <div class="flex items-center justify-between gap-3 pb-4">
+          <span class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-[hsl(var(--muted-foreground))]">
+            Shorten
+          </span>
+          <span class="sink-demo__tag">
+            <span class="h-1.5 w-1.5 rounded-full bg-[hsl(var(--primary))]" />
+            live
+          </span>
+        </div>
+
+        <div class="sink-demo__line">
+          https://example.com/2026/12/notes/very-long-article-headline
+        </div>
+
+        <div class="flex justify-center py-3 text-[hsl(var(--muted-foreground))]">
+          <ArrowDown class="h-4 w-4" />
+        </div>
+
+        <div class="sink-demo__line sink-demo__line--out">
+          <span class="truncate">
+            <span class="text-[hsl(var(--muted-foreground))]">hiyori.xx.kg/</span>
+            <span class="font-semibold text-[hsl(var(--primary))]">x7k2p9</span>
+          </span>
+          <Copy class="ml-auto h-3.5 w-3.5 shrink-0 text-[hsl(var(--muted-foreground))]" />
+        </div>
+
+        <div class="mt-5 grid grid-cols-3 gap-2">
+          <div class="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background)/0.5)] px-3 py-2.5">
+            <div class="text-[1.05rem] font-semibold tabular-nums">1 284</div>
+            <div class="mt-0.5 text-[0.6875rem] uppercase tracking-[0.08em] text-[hsl(var(--muted-foreground))]">
+              Clicks
+            </div>
+          </div>
+          <div class="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background)/0.5)] px-3 py-2.5">
+            <div class="text-[1.05rem] font-semibold tabular-nums">62</div>
+            <div class="mt-0.5 text-[0.6875rem] uppercase tracking-[0.08em] text-[hsl(var(--muted-foreground))]">
+              Countries
+            </div>
+          </div>
+          <div class="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background)/0.5)] px-3 py-2.5">
+            <div class="text-[1.05rem] font-semibold tabular-nums">0 ms</div>
+            <div class="mt-0.5 text-[0.6875rem] uppercase tracking-[0.08em] text-[hsl(var(--muted-foreground))]">
+              Cold start
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="hidden py-6 md:block">
-      <div
-        class="w-[512px]"
-        v-html="heroImg"
-      />
-    </div>
-  </main>
+  </section>
 </template>

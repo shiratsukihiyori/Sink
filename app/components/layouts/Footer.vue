@@ -2,109 +2,68 @@
 import { BloggerIcon, GitHubIcon, GmailIcon, MastodonIcon, TelegramIcon, XIcon } from 'vue3-simple-icons'
 
 const { title, email, telegram, blog, twitter, mastodon, github } = useAppConfig()
+
+const socials = computed(() => [
+  { key: 'email', href: email ? `mailto:${email}` : '', icon: GmailIcon, label: 'layouts.footer.social.email' },
+  { key: 'telegram', href: telegram, icon: TelegramIcon, label: 'layouts.footer.social.telegram' },
+  { key: 'blog', href: blog, icon: BloggerIcon, label: 'layouts.footer.social.blog' },
+  { key: 'twitter', href: twitter, icon: XIcon, label: 'layouts.footer.social.twitter' },
+  { key: 'mastodon', href: mastodon, icon: MastodonIcon, label: 'layouts.footer.social.mastodon' },
+  { key: 'github', href: github, icon: GitHubIcon, label: 'layouts.footer.social.github' },
+].filter(item => !!item.href))
 </script>
 
 <template>
-  <section class="md:pt-6">
-    <div class="container flex flex-col items-center py-8 mx-auto sm:flex-row">
-      <a
-        href="https://sink.cool"
-        class="text-xl font-black leading-none text-gray-900 select-none dark:text-gray-100 logo"
-        :title="title"
-      >{{ title }}</a>
-      <a
-        class="mt-4 text-sm text-gray-500 sm:ml-4 sm:pl-4 sm:border-l sm:border-gray-200 sm:mt-0"
-        href="https://html.zone"
-        target="_blank"
-        title="HTML.ZONE"
-      >
-        &copy; {{ new Date().getFullYear() }} Products of HTML.ZONE
-      </a>
-      <a
-        class="mt-2 text-sm text-gray-500 sm:mt-0 sm:ml-4 sm:pl-4 sm:border-l sm:border-gray-200 hover:text-gray-700 dark:hover:text-gray-300"
-        href="https://dashboard.hiyori.xx.kg/"
-        target="_blank"
-        rel="noopener"
-        title="Dashboard"
-      >{{ $t('layouts.footer.dashboard') }}</a>
-      <span
-        class="inline-flex justify-center mt-4 space-x-5 sm:ml-auto sm:mt-0 sm:justify-start"
-      >
+  <footer class="mt-auto border-t border-[hsl(var(--border))] bg-[hsl(var(--background)/0.55)]">
+    <div class="container flex flex-col gap-8 py-10 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex flex-col gap-2">
         <a
-          v-if="email"
-          :href="`mailto:${email}`"
-          title="Email"
-          class="text-gray-400 hover:text-gray-500"
-        >
-          <span class="sr-only">{{ $t('layouts.footer.social.email') }}</span>
-          <GmailIcon
-            class="w-6 h-6"
-          />
-        </a>
-        <a
-          v-if="telegram"
-          :href="telegram"
-          target="_blank"
-          title="Telegram"
-          class="text-gray-400 hover:text-gray-500"
-        >
-          <span class="sr-only">{{ $t('layouts.footer.social.telegram') }}</span>
-          <TelegramIcon
-            class="w-6 h-6"
-          />
-        </a>
-        <a
-          v-if="blog"
-          :href="blog"
-          target="_blank"
-          title="Blog"
-          class="text-gray-400 hover:text-gray-500"
-        >
-          <span class="sr-only">{{ $t('layouts.footer.social.blog') }}</span>
-          <BloggerIcon
-            class="w-6 h-6"
-          />
-        </a>
+          href="/"
+          class="w-fit text-[1.05rem] font-bold tracking-[-0.02em] text-[hsl(var(--foreground))] select-none"
+          :title="title"
+        >{{ title }}</a>
+        <p class="text-[0.75rem] tracking-[0.01em] text-[hsl(var(--muted-foreground))]">
+          &copy; {{ new Date().getFullYear() }} {{ $t('layouts.footer.copyright') }}
+        </p>
+      </div>
 
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.8125rem]">
         <a
-          v-if="twitter"
-          :href="twitter"
+          href="https://dashboard.hiyori.xx.kg/"
           target="_blank"
-          title="Twitter"
-          class="text-gray-400 hover:text-gray-500"
-        >
-          <span class="sr-only">{{ $t('layouts.footer.social.twitter') }}</span>
-          <XIcon
-            class="w-6 h-6"
-          />
-        </a>
+          rel="noopener"
+          title="Dashboard"
+          class="text-[hsl(var(--muted-foreground))] transition hover:text-[hsl(var(--foreground))]"
+        >{{ $t('layouts.footer.dashboard') }}</a>
+        <a
+          href="https://html.zone"
+          target="_blank"
+          rel="noopener"
+          title="HTML.ZONE"
+          class="text-[hsl(var(--muted-foreground))] transition hover:text-[hsl(var(--foreground))]"
+        >HTML.ZONE</a>
+        <a
+          href="https://sink.cool"
+          target="_blank"
+          rel="noopener"
+          class="text-[hsl(var(--muted-foreground))] transition hover:text-[hsl(var(--foreground))]"
+        >sink.cool</a>
+      </div>
 
+      <div class="flex items-center gap-1.5">
         <a
-          v-if="mastodon"
-          :href="mastodon"
+          v-for="item in socials"
+          :key="item.key"
+          :href="item.href"
+          :title="$t(item.label)"
           target="_blank"
-          title="Mastodon"
-          class="text-gray-400 hover:text-gray-500"
+          rel="noopener"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-transparent text-[hsl(var(--muted-foreground))] transition hover:border-[hsl(var(--border))] hover:bg-[hsl(var(--accent))] hover:text-[hsl(var(--foreground))]"
         >
-          <span class="sr-only">{{ $t('layouts.footer.social.mastodon') }}</span>
-          <MastodonIcon
-            class="w-6 h-6"
-          />
+          <span class="sr-only">{{ $t(item.label) }}</span>
+          <component :is="item.icon" class="h-4 w-4" />
         </a>
-
-        <a
-          v-if="github"
-          :href="github"
-          target="_blank"
-          title="GitHub"
-          class="text-gray-400 hover:text-gray-500"
-        >
-          <span class="sr-only">{{ $t('layouts.footer.social.github') }}</span>
-          <GitHubIcon
-            class="w-6 h-6"
-          />
-        </a>
-      </span>
+      </div>
     </div>
-  </section>
+  </footer>
 </template>

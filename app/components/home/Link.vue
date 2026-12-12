@@ -23,22 +23,27 @@ defineProps({
 })
 
 const sizes = {
-  lg: 'px-5 py-2.5',
-  md: 'px-4 py-2',
+  sm: 'px-3.5 py-2 text-[13px]',
+  md: 'px-4 py-2.5 text-sm',
+  lg: 'px-5 py-3 text-sm',
 }
 
 const styles = {
-  outline: 'bg-white border-2 border-black hover:bg-gray-100 text-black',
-  primary: 'bg-black text-white hover:bg-gray-800 border-2 border-transparent',
-  inverted: 'bg-white text-black border-2 border-transparent',
-  muted: 'bg-gray-100 hover:bg-gray-200 border-2 border-transparent',
+  primary:
+    'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] border border-transparent hover:brightness-[1.06] shadow-[0_10px_30px_-14px_hsl(var(--primary)/0.8)]',
+  outline:
+    'bg-transparent text-[hsl(var(--foreground))] border border-[hsl(var(--border))] hover:bg-[hsl(var(--accent))] hover:border-[hsl(var(--primary)/0.45)]',
+  inverted:
+    'bg-[hsl(var(--card))] text-[hsl(var(--foreground))] border border-[hsl(var(--border))] hover:bg-[hsl(var(--accent))]',
+  muted:
+    'bg-[hsl(var(--muted))] text-[hsl(var(--foreground))] border border-transparent hover:bg-[hsl(var(--accent))]',
 }
 </script>
 
 <template>
   <a
     :href="href"
-    class="rounded text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200"
+    class="inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition duration-200 ease-[cubic-bezier(.2,.7,.2,1)] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring)/0.6)] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))]"
     :class="[
       block && 'w-full',
       sizes[size],

@@ -42,9 +42,10 @@ useHead({
 
 <template>
   <NuxtLayout>
-    <NuxtLoadingIndicator color="#000" />
+    <NuxtLoadingIndicator color="hsl(var(--primary))" />
     <NuxtPage />
     <CordTheme />
     <Toaster />
+
   </NuxtLayout>
 </template>

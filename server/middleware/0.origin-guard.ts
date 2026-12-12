@@ -10,7 +10,7 @@ function readEnv(event: any, key: string): string {
 
 async function signatureMatches(
   method: string,
-  url: URL,
+  target: string,
   ts: string,
   sig: string,
   secret: string,
@@ -23,7 +23,7 @@ async function signatureMatches(
     false,
     ["sign"],
   );
-  const payload = method + "\n" + url.pathname + url.search + "\n" + ts;
+  const payload = method + "\n" + target + "\n" + ts;
   const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(payload)));
   const hex = Array.from(mac)
     .map((b) => b.toString(16).padStart(2, "0"))
@@ -36,16 +36,23 @@ export default defineEventHandler(async (event) => {
     return;
   }
 
-  // Nitro 出错时会再向自己发一次内部请求渲染 /__nuxt_error 页面，
-  // 那次请求带的是原始签名，路径却变成 /__nuxt_error?... —— 必然 bad-sig。
-  // 它只负责渲染错误页，不含业务数据，直接放行。
-  if (getRequestURL(event).pathname.startsWith("/__nuxt_error")) {
+  // 直接读底层 request，避免不同 h3 版本下 getRequestHeaders/getRequestURL 行为差异
+  // （新版 h3 依赖 event.req.headers.entries，Node 端会直接抛错）。
+  const nodeHeaders = (event.node?.req?.headers ?? {}) as Record<string, string | undefined>;
+  const host = String(nodeHeaders.host ?? nodeHeaders[":authority"] ?? "").toLowerCase();
+  if (!SOURCE_HOST.test(host)) {
     return;
   }
 
-  const headers = getRequestHeaders(event);
-  const host = (headers.host || "").toLowerCase();
-  if (!SOURCE_HOST.test(host)) {
+  const rawPath = String((event as any).path ?? "");
+  const queryIndex = rawPath.indexOf("?");
+  const pathname = queryIndex === -1 ? rawPath : rawPath.slice(0, queryIndex);
+  const target = queryIndex === -1 ? rawPath : rawPath;
+
+  // Nitro 出错时会再向自己发一次内部请求渲染 /__nuxt_error 页面，
+  // 那次请求带的是原始签名，路径却变成 /__nuxt_error?... —— 必然 bad-sig。
+  // 它只负责渲染错误页，不含业务数据，直接放行。
+  if (pathname.startsWith("/__nuxt_error")) {
     return;
   }
 
@@ -56,15 +63,15 @@ export default defineEventHandler(async (event) => {
     return "origin guard misconfigured";
   }
 
-  const ts = headers["x-nubia-ts"] || "";
-  const sig = headers["x-nubia-sig"] || "";
+  const ts = String(nodeHeaders["x-nubia-ts"] ?? "");
+  const sig = String(nodeHeaders["x-nubia-sig"] ?? "");
 
   let failure = "";
   if (!ts || !sig) {
     failure = "missing";
   } else if (Math.abs(Date.now() - Number(ts)) > 120_000) {
     failure = "stale";
-  } else if (!(await signatureMatches(event.method, getRequestURL(event), ts, sig, secret))) {
+  } else if (!(await signatureMatches(String(event.method ?? "GET"), target, ts, sig, secret))) {
     failure = "bad-sig";
   }
 
